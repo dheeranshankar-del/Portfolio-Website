@@ -1,6 +1,5 @@
 import React from 'react';
 import { ChevronDown } from 'lucide-react';
-import TextScramble from './TextScramble';
 import TypewriterText from './TypewriterText';
 import { assetPath } from '../utils/assetPath';
 
@@ -12,7 +11,18 @@ export default function HeroSection({ onExploreProjects }) {
       <h1 className="w-full max-w-[360px] sm:max-w-4xl text-[42px] sm:text-6xl md:text-7xl font-extrabold tracking-tight leading-[0.98] sm:leading-tight font-heading mb-4 sm:mb-3 text-white">
         <span className="text-white block sm:inline">Hey, I'm </span>
         <span className="text-white block sm:inline-block min-h-[1.05em]">
-          <TextScramble text="Dheeran" delay={150} />
+          <span
+            className="hero-name-silver"
+            onMouseEnter={({ currentTarget }) => {
+              const sweep = currentTarget.getAnimations().find(
+                animation => animation.animationName === 'hero-silver-sweep'
+              );
+              if (sweep) {
+                sweep.currentTime = 0;
+                sweep.play();
+              }
+            }}
+          >Dheeran</span>
         </span>
       </h1>
 

@@ -246,6 +246,23 @@ body {
   min-height: 100vh;
 }
 
+@keyframes hero-silver-sweep {
+  from { background-position: 100% 0; }
+  to { background-position: 0 0; }
+}
+
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  @supports (background-clip: text) {
+    .hero-name-silver {
+      display: inline-block;
+      background: linear-gradient(108deg, white 34%, #c3c3c3 46%, #efefef 52%, white 61%) 0 0 / 350% 100% no-repeat;
+      background-clip: text;
+      color: transparent;
+      animation: hero-silver-sweep 950ms cubic-bezier(.32, .08, .68, .92) forwards;
+    }
+  }
+}
+
 .projects {
   padding-top: 56px;
 }
