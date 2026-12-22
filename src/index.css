@@ -251,14 +251,45 @@ body {
   to { background-position: 0 0; }
 }
 
+@keyframes hero-name-entry {
+  from { background-position: 100% 0; color: transparent; }
+  to { background-position: 0 0; color: transparent; }
+}
+
 @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
   @supports (background-clip: text) {
     .hero-name-silver {
       display: inline-block;
       background: linear-gradient(108deg, white 34%, #c3c3c3 46%, #efefef 52%, white 61%) 0 0 / 350% 100% no-repeat;
       background-clip: text;
-      color: transparent;
-      animation: hero-silver-sweep 950ms cubic-bezier(.32, .08, .68, .92) forwards;
+      animation: hero-name-entry 950ms cubic-bezier(.32, .08, .68, .92);
+    }
+
+    .hero-letter, .hero-letter > span {
+      display: inline-block;
+    }
+
+    .hero-letter > span {
+      pointer-events: none;
+      transform-origin: 50% 75%;
+      transition: transform 330ms cubic-bezier(.2, .85, .25, 1.3);
+    }
+
+    @media (hover: hover) {
+      .hero-letter:hover + .hero-letter > span,
+      .hero-letter:has(+ .hero-letter:hover) > span,
+      .hero-greeting:has(.hero-letter:last-child:hover) + .hero-name .hero-letter:first-child > span,
+      .hero-greeting:has(+ .hero-name .hero-letter:first-child:hover) .hero-letter:last-child > span {
+        transform: translateY(-.055em);
+      }
+
+      .hero-letter:hover > span {
+        transform: translateY(-.16em) scale(1.07);
+        background: linear-gradient(110deg, #aaa 32%, white 47%, #bbb 53%, #eee 65%) 0 0 / 350% 100%;
+        background-clip: text;
+        color: transparent;
+        animation: hero-silver-sweep 650ms ease-out;
+      }
     }
   }
 }

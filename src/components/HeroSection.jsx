@@ -3,26 +3,21 @@ import { ChevronDown } from 'lucide-react';
 import TypewriterText from './TypewriterText';
 import { assetPath } from '../utils/assetPath';
 
+function rippleLetters(text) {
+  return Array.from(text, (letter, index) => letter === ' ' ? letter : (
+    <span className="hero-letter" key={index}><span>{letter}</span></span>
+  ));
+}
+
 export default function HeroSection({ onExploreProjects }) {
   return (
     <section className="relative min-h-[100svh] sm:min-h-screen flex flex-col justify-center items-center text-center px-5 sm:px-4 z-10 pt-28 sm:pt-20 pb-28 sm:pb-24 overflow-hidden">
       
       {/* 1. Main Heading: "Hey, I'm Dheeran" */}
       <h1 className="w-full max-w-[360px] sm:max-w-4xl text-[42px] sm:text-6xl md:text-7xl font-extrabold tracking-tight leading-[0.98] sm:leading-tight font-heading mb-4 sm:mb-3 text-white">
-        <span className="text-white block sm:inline">Hey, I'm </span>
-        <span className="text-white block sm:inline-block min-h-[1.05em]">
-          <span
-            className="hero-name-silver"
-            onMouseEnter={({ currentTarget }) => {
-              const sweep = currentTarget.getAnimations().find(
-                animation => animation.animationName === 'hero-silver-sweep'
-              );
-              if (sweep) {
-                sweep.currentTime = 0;
-                sweep.play();
-              }
-            }}
-          >Dheeran</span>
+        <span className="hero-greeting text-white block sm:inline">{rippleLetters("Hey, I'm")} </span>
+        <span className="hero-name text-white block sm:inline-block min-h-[1.05em]">
+          <span className="hero-name-silver">{rippleLetters('Dheeran')}</span>
         </span>
       </h1>
 
