@@ -1,6 +1,5 @@
 import React from 'react';
 import { ChevronDown } from 'lucide-react';
-import TextScramble from './TextScramble';
 import TypewriterText from './TypewriterText';
 import { assetPath } from '../utils/assetPath';
 
@@ -9,10 +8,10 @@ export default function HeroSection({ onExploreProjects }) {
     <section className="relative min-h-[100svh] sm:min-h-screen flex flex-col justify-center items-center text-center px-5 sm:px-4 z-10 pt-28 sm:pt-20 pb-28 sm:pb-24 overflow-hidden">
       
       {/* 1. Main Heading: "Hey, I'm Dheeran" */}
-      <h1 className="w-full max-w-[360px] sm:max-w-4xl text-[42px] sm:text-6xl md:text-7xl font-extrabold tracking-tight leading-[0.98] sm:leading-tight font-heading mb-4 sm:mb-3 text-white">
+      <h1 className="hero-fade-up w-full max-w-[360px] sm:max-w-4xl text-[42px] sm:text-6xl md:text-7xl font-extrabold tracking-tight leading-[0.98] sm:leading-tight font-heading mb-4 sm:mb-3 text-white">
         <span className="text-white block sm:inline">Hey, I'm </span>
         <span className="text-white block sm:inline-block min-h-[1.05em]">
-          <TextScramble text="Dheeran" delay={150} />
+          Dheeran
         </span>
       </h1>
 
