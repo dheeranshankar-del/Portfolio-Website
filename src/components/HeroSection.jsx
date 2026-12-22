@@ -3,10 +3,10 @@ import { ChevronDown } from 'lucide-react';
 import TypewriterText from './TypewriterText';
 import { assetPath } from '../utils/assetPath';
 
-function rippleLetters(text) {
-  return Array.from(text, (letter, index) => letter === ' ' ? letter : (
-    <span className="hero-letter" key={index}><span>{letter}</span></span>
-  ));
+function followPointer({ currentTarget, clientX, pointerType }) {
+  if (pointerType === 'touch') return;
+  const x = clientX - currentTarget.getBoundingClientRect().left;
+  currentTarget.style.setProperty('--reflection-x', x + 'px');
 }
 
 export default function HeroSection({ onExploreProjects }) {
@@ -15,9 +15,13 @@ export default function HeroSection({ onExploreProjects }) {
       
       {/* 1. Main Heading: "Hey, I'm Dheeran" */}
       <h1 className="w-full max-w-[360px] sm:max-w-4xl text-[42px] sm:text-6xl md:text-7xl font-extrabold tracking-tight leading-[0.98] sm:leading-tight font-heading mb-4 sm:mb-3 text-white">
-        <span className="hero-greeting text-white block sm:inline">{rippleLetters("Hey, I'm")} </span>
-        <span className="hero-name text-white block sm:inline-block min-h-[1.05em]">
-          <span className="hero-name-silver">{rippleLetters('Dheeran')}</span>
+        <span
+          className="hero-reflection"
+          onPointerMove={followPointer}
+          onPointerLeave={({ currentTarget }) => currentTarget.style.removeProperty('--reflection-x')}
+        >
+          <span className="block sm:inline">Hey, I'm </span>
+          <span className="hero-name-silver block sm:inline-block min-h-[1.05em]">Dheeran</span>
         </span>
       </h1>
 
